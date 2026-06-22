@@ -1,0 +1,822 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEM Senior — Aide-mémoire terrain</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap');
+
+  :root {
+    --bg: #fff;
+    --black: #111;
+    --surface: #f5f5f5;
+    --border: #ddd;
+    --muted: #777;
+    --text: #222;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+  }
+
+  /* ── SIDEBAR ── */
+  aside {
+    width: 220px;
+    flex-shrink: 0;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    background: var(--black);
+    overflow-y: auto;
+    padding: 20px 0;
+  }
+
+  .sidebar-brand {
+    padding: 0 16px 16px;
+    border-bottom: 1px solid #2a2a2a;
+    margin-bottom: 10px;
+  }
+
+  .sidebar-brand strong {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 3px;
+  }
+
+  .sidebar-brand span {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: #555;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .nav-section {
+    padding: 10px 16px 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #444;
+  }
+
+  aside a {
+    display: block;
+    padding: 5px 16px;
+    font-size: 11.5px;
+    color: #888;
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    transition: all 0.12s;
+    line-height: 1.4;
+  }
+
+  aside a:hover { color: #fff; background: #1a1a1a; }
+  aside a.active { color: #fff; border-left-color: #fff; background: #1a1a1a; }
+
+  /* ── MAIN ── */
+  main {
+    flex: 1;
+    padding: 40px 48px 100px;
+    max-width: 960px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--black);
+    color: #fff;
+    padding: 32px 28px;
+    border-radius: 8px;
+    margin-bottom: 36px;
+  }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .hero p { font-size: 13px; color: #888; }
+
+  /* ── SECTIONS ── */
+  section {
+    margin-bottom: 48px;
+    scroll-margin-top: 20px;
+  }
+
+  section > h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--black);
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--black);
+    margin-bottom: 14px;
+  }
+
+  section > h2 .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-right: 8px;
+  }
+
+  h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--black);
+    margin: 18px 0 8px;
+  }
+
+  p { font-size: 13px; color: #444; line-height: 1.6; margin-bottom: 6px; }
+
+  /* ── FORMULA BOX ── */
+  .formula {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    background: var(--black);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 8px 0;
+    display: block;
+    line-height: 1.7;
+  }
+
+  /* ── TABLE ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 12.5px;
+    margin: 8px 0 14px;
+  }
+
+  th {
+    background: var(--black);
+    color: #fff;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 8px 12px;
+  }
+
+  td {
+    padding: 7px 12px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+    color: #333;
+    line-height: 1.5;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #fafafa; }
+  td:first-child { font-weight: 600; white-space: nowrap; color: var(--black); }
+
+  /* ── CARDS ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0 14px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 10px 0 14px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+
+  .card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .card ul { list-style: none; }
+  .card li {
+    font-size: 12px;
+    color: #333;
+    padding: 3px 0 3px 12px;
+    border-bottom: 1px solid #ebebeb;
+    position: relative;
+    line-height: 1.4;
+  }
+  .card li:last-child { border-bottom: none; }
+  .card li::before { content: '—'; position: absolute; left: 0; color: #bbb; }
+  .card li b { color: var(--black); }
+
+  /* ── NOTE / WARN ── */
+  .note, .warn {
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .note { background: #f5f5f5; border: 1px solid #ddd; color: #444; }
+  .warn { background: #fff8f5; border: 1px solid #e8ccc0; color: #555; }
+  .note .ic, .warn .ic { flex-shrink: 0; }
+
+  /* ── STEP LIST ── */
+  .steps { list-style: none; margin: 8px 0 14px; }
+  .steps li {
+    display: flex;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 12.5px;
+    color: #333;
+    line-height: 1.5;
+    align-items: flex-start;
+  }
+  .steps li:last-child { border-bottom: none; }
+  .steps .num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    background: var(--black);
+    color: #fff;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── Q LIST ── */
+  .qlist { list-style: none; margin: 8px 0 14px; }
+  .qlist li {
+    font-size: 12.5px;
+    color: #333;
+    padding: 7px 12px;
+    border-bottom: 1px solid #eee;
+    background: var(--surface);
+    line-height: 1.5;
+    display: flex;
+    gap: 8px;
+  }
+  .qlist li:first-child { border-radius: 6px 6px 0 0; }
+  .qlist li:last-child { border-bottom: none; border-radius: 0 0 6px 6px; }
+  .qlist li::before { content: '?'; font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); flex-shrink: 0; padding-top: 1px; }
+  .qlist li b { color: var(--black); }
+
+  /* ── DIVIDER ── */
+  .sep { border: none; border-top: 1px solid #eee; margin: 18px 0; }
+
+  /* ── BACK TO TOP ── */
+  .top-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--black);
+    color: #fff;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+</style>
+</head>
+<body>
+
+<aside>
+  <div class="sidebar-brand">
+    <strong>Aide-mémoire SEM</strong>
+    <span>Guide terrain senior</span>
+  </div>
+
+  <div class="nav-section">Onboarding</div>
+  <a href="#questions-client">Questions à poser</a>
+  <a href="#kpi-choix">Choisir le bon KPI</a>
+
+  <div class="nav-section">Calculs</div>
+  <a href="#cpa-calcul">Calculer le CPA max</a>
+  <a href="#roas-calcul">Calculer le ROAS cible</a>
+  <a href="#cpl-calcul">Calculer le CPL max (B2B)</a>
+  <a href="#budget-calcul">Valider le budget</a>
+
+  <div class="nav-section">Références</div>
+  <a href="#benchmarks">Benchmarks sectoriels</a>
+  <a href="#sweet-spots">Sweet spots par profil</a>
+  <a href="#sans-donnees">Si le client sait rien</a>
+
+  <div class="nav-section">Campagnes</div>
+  <a href="#structure-ecom">Structure e-commerce</a>
+  <a href="#structure-cpa">Structure CPA/SaaS</a>
+  <a href="#structure-b2b">Structure B2B/CPL</a>
+  <a href="#structure-notoriete">Structure notoriété</a>
+  <a href="#bilingue">Logique bilingue FR/EN</a>
+
+  <div class="nav-section">Post-lancement</div>
+  <a href="#remarketing">Remarketing — logique</a>
+  <a href="#postmortem">Post-mortem campagne</a>
+  <a href="#checklist-audit">Checklist audit compte</a>
+  <a href="#smart-bidding">Smart Bidding — règles</a>
+</aside>
+
+<main>
+
+  <div class="hero">
+    <div class="hero-tag">// Aide-mémoire terrain · Senior SEM</div>
+    <h1>Toutes les formules, questions,<br>références et logiques — en un endroit.</h1>
+    <p>Pour chaque client, chaque situation, chaque type de campagne. Pas de jargon inutile — juste ce dont tu as besoin sur le terrain.</p>
+  </div>
+
+  <!-- ════════════════════════════════════
+       QUESTIONS À POSER
+  ════════════════════════════════════ -->
+  <section id="questions-client">
+    <h2><span class="tag">01</span>Questions à poser à chaque nouveau client</h2>
+
+    <h3>Les 4 questions universelles — tout type de client</h3>
+    <ul class="qlist">
+      <li><b>"Ton service ou produit, tu le vends combien en moyenne ?"</b> — donne la valeur par transaction</li>
+      <li><b>"Après tes coûts directs pour livrer ça, il te reste combien dans ta poche ?"</b> — donne la marge brute</li>
+      <li><b>"Dans un mois idéal, tu veux combien de nouveaux clients ou réservations ?"</b> — donne l'objectif de volume</li>
+      <li><b>"T'as des photos de qualité, un logo vectoriel, une ligne directrice de marque ?"</b> — débloque PMax et Display</li>
+    </ul>
+
+    <h3>Questions supplémentaires — B2B à long cycle</h3>
+    <ul class="qlist">
+      <li><b>"Sur 10 soumissions que vous envoyez, vous en signez combien ?"</b> — taux de fermeture, essentiel pour le CPL réel</li>
+      <li><b>"Votre cycle de vente typique dure combien de temps entre le premier contact et la signature ?"</b> — détermine la fenêtre de remarketing et d'attribution</li>
+      <li><b>"Qui prend la décision finale — une personne ou plusieurs ?"</b> — influence le ciblage et le type de contenu des annonces</li>
+      <li><b>"Avez-vous un CRM ? Est-ce qu'on peut y connecter les leads entrants ?"</b> — détermine si les conversions offline sont traçables</li>
+    </ul>
+
+    <h3>Questions supplémentaires — E-commerce</h3>
+    <ul class="qlist">
+      <li><b>"Vous avez un flux produit Google Merchant Center actif ?"</b> — sans ça, pas de Shopping ni de PMax Shopping</li>
+      <li><b>"Quels sont vos 10-20 produits qui font 80% de vos ventes ?"</b> — oriente les custom labels et la structure Shopping</li>
+      <li><b>"Est-ce que votre stock est synchronisé en temps réel avec le site ?"</b> — évite de faire de la pub pour des produits hors-stock</li>
+      <li><b>"Avez-vous une liste d'emails de clients existants ?"</b> — Customer Match pour les exclusions et le remarketing</li>
+    </ul>
+
+    <div class="note"><span class="ic">💡</span>Tu n'as pas besoin de toutes ces réponses avant de lancer. Tu as besoin des 4 universelles. Le reste se collecte en cours de route et affine la stratégie.</div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       CHOISIR LE BON KPI
+  ════════════════════════════════════ -->
+  <section id="kpi-choix">
+    <h2><span class="tag">02</span>Choisir le bon KPI — arbre de décision</h2>
+
+    <table>
+      <tr><th>Situation client</th><th>KPI</th><th>Pourquoi</th></tr>
+      <tr><td>Vente en ligne, valeurs variables (e-commerce)</td><td>ROAS</td><td>Chaque commande a une valeur différente — optimiser le retour sur dépense, pas le coût fixe</td></tr>
+      <tr><td>Vente en ligne, valeur homogène (abonnement, cours, billet)</td><td>CPA</td><td>Toutes les conversions valent pareil — optimiser le coût par acquisition</td></tr>
+      <tr><td>Formulaire / appel / lead — conversion hors ligne</td><td>CPL</td><td>La vente se fait par humain après le lead — mesurer le coût du lead, pas de la vente</td></tr>
+      <tr><td>Nouveau produit, nouvelle marque, nouveau marché</td><td>CPM / Reach</td><td>Pas encore de demande à capter — créer la demande d'abord</td></tr>
+      <tr><td>Médias, blogue monétisé, test pré-conversion</td><td>CPC</td><td>La valeur vient du volume de visiteurs, pas d'une conversion spécifique</td></tr>
+    </table>
+
+    <div class="warn"><span class="ic">⚠</span>Un client peut avoir plusieurs KPIs en même temps — ex: notoriété ET acquisition. Dans ce cas tu crées des campagnes séparées avec des budgets séparés et des objectifs distincts. Tu ne mélanges jamais les objectifs dans la même campagne.</div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       CALCULER LE CPA MAX
+  ════════════════════════════════════ -->
+  <section id="cpa-calcul">
+    <h2><span class="tag">03</span>Calculer le CPA max — étape par étape</h2>
+
+    <p>Utilise quand : vente en ligne à valeur homogène (cours, abonnement, billet, service à prix fixe).</p>
+
+    <span class="formula">Étape 1 · Revenus nets = Prix de vente × Marge brute
+Étape 2 · CPA max = Revenus nets × % acquisition acceptable
+─────────────────────────────────────────────────
+Exemple : 180$ × 55% = 99$ nets → 99$ × 40% = 40$ CPA max</span>
+
+    <h3>Comment choisir le % d'acquisition</h3>
+    <table>
+      <tr><th>Profil client</th><th>%</th><th>CPA max sur 99$ nets</th><th>Logique</th></tr>
+      <tr><td>Conservateur, marge serrée</td><td>20–25%</td><td>20–25$</td><td>Sécurise le profit, moins de volume</td></tr>
+      <tr><td>Normal, veut croître</td><td>35–40%</td><td>35–40$</td><td>Équilibre croissance et rentabilité</td></tr>
+      <tr><td>Agressif, veut dominer le marché</td><td>50–60%</td><td>50–60$</td><td>Sacrifie la marge à court terme pour le volume</td></tr>
+    </table>
+
+    <div class="note"><span class="ic">💡</span>Si le client ne sait pas quel % choisir, tu lui montres deux scénarios concrets en dollars et tu lui demandes lequel correspond à ses objectifs. Il choisit un chiffre — tu le documentes par écrit.</div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       CALCULER LE ROAS CIBLE
+  ════════════════════════════════════ -->
+  <section id="roas-calcul">
+    <h2><span class="tag">04</span>Calculer le ROAS cible — étape par étape</h2>
+
+    <p>Utilise quand : e-commerce avec valeurs de commandes variables.</p>
+
+    <span class="formula">Étape 1 · ROAS minimum (point mort) = 1 ÷ Marge brute
+Étape 2 · ROAS cible = ROAS minimum × 1,5 à 2,0
+Étape 3 · Dans Google Ads : ROAS cible × 100 = tROAS en %
+─────────────────────────────────────────────────
+Exemple : marge 40% → minimum 2,5 → cible 4,0 → entrer 400% dans Google Ads</span>
+
+    <h3>Table de référence rapide</h3>
+    <table>
+      <tr><th>Marge brute</th><th>ROAS minimum</th><th>ROAS cible (×1,6)</th><th>tROAS Google Ads</th></tr>
+      <tr><td>20%</td><td>5,0</td><td>8,0</td><td>800%</td></tr>
+      <tr><td>30%</td><td>3,3</td><td>5,3</td><td>530%</td></tr>
+      <tr><td>40%</td><td>2,5</td><td>4,0</td><td>400%</td></tr>
+      <tr><td>50%</td><td>2,0</td><td>3,2</td><td>320%</td></tr>
+      <tr><td>60%</td><td>1,7</td><td>2,7</td><td>270%</td></tr>
+      <tr><td>70%</td><td>1,4</td><td>2,3</td><td>230%</td></tr>
+    </table>
+
+    <h3>Validation du ROAS cible — ce que ça donne concrètement</h3>
+    <table>
+      <tr><th>ROAS réel</th><th>Tu dépenses</th><th>Tu génères en ventes</th><th>Revenus nets (40%)</th><th>Profit après pub</th></tr>
+      <tr><td>2,5 (minimum)</td><td>1 000$</td><td>2 500$</td><td>1 000$</td><td>0$</td></tr>
+      <tr><td>3,5</td><td>1 000$</td><td>3 500$</td><td>1 400$</td><td>400$</td></tr>
+      <tr><td>4,0 (cible)</td><td>1 000$</td><td>4 000$</td><td>1 600$</td><td>600$</td></tr>
+      <tr><td>5,0</td><td>1 000$</td><td>5 000$</td><td>2 000$</td><td>1 000$</td></tr>
+    </table>
+
+    <div class="warn"><span class="ic">⚠</span>Plus le ROAS cible est élevé, moins Google trouve de clients. Un ROAS de 8 sur un marché qui livre naturellement du 4 = la campagne ne dépense pas son budget et se coupe d'elle-même. Toujours ancrer la cible dans ce que le compte a prouvé pouvoir livrer.</div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       CALCULER LE CPL MAX B2B
+  ════════════════════════════════════ -->
+  <section id="cpl-calcul">
+    <h2><span class="tag">05</span>Calculer le CPL max — B2B à long cycle</h2>
+
+    <p>Utilise quand : la conversion finale est hors ligne (soumission, appel, formulaire de contact). Le lead n'est pas une vente — c'est un contact qualifié.</p>
+
+    <span class="formula">Étape 1 · Revenus nets par contrat = Valeur contrat × Marge brute
+Étape 2 · Valeur réelle d'un lead = Revenus nets × Taux de fermeture
+Étape 3 · CPL max = Valeur réelle d'un lead × % acquisition acceptable
+─────────────────────────────────────────────────
+Exemple Volta : 28 000$ × 38% = 10 640$ nets
+10 640$ × 15% fermeture = 1 596$ valeur réelle / lead
+1 596$ × 10% = 160$ CPL max</span>
+
+    <h3>Si tu ne connais pas le taux de fermeture — benchmarks B2B</h3>
+    <table>
+      <tr><th>Secteur</th><th>Taux de fermeture typique</th></tr>
+      <tr><td>Équipement industriel / technologie B2B</td><td>10–20%</td></tr>
+      <tr><td>Services professionnels (comptabilité, droit)</td><td>20–35%</td></tr>
+      <tr><td>Immobilier commercial</td><td>5–15%</td></tr>
+      <tr><td>SaaS B2B (essai gratuit)</td><td>15–25%</td></tr>
+      <tr><td>Construction / rénovation commerciale</td><td>10–20%</td></tr>
+    </table>
+
+    <h3>Approche alternative — travailler à rebours depuis l'objectif</h3>
+    <span class="formula">Budget mensuel ÷ Leads visés par mois = CPL max possible
+─────────────────────────────────────────────────
+Exemple : 5 000$ ÷ 13 leads = 385$ par lead maximum possible
+→ Comparer avec benchmarks sectoriels pour valider si c'est réaliste</span>
+  </section>
+
+  <!-- ════════════════════════════════════
+       VALIDER LE BUDGET
+  ════════════════════════════════════ -->
+  <section id="budget-calcul">
+    <h2><span class="tag">06</span>Valider ou challenger le budget client</h2>
+
+    <span class="formula">Budget minimum = CPA cible × Conversions visées par mois
+─────────────────────────────────────────────────
+Exemple : 40$ CPA × 20 réservations = 800$/mois minimum
+Si le client offre 3 500$ pour 20 réservations → budget généreux, bon signe</span>
+
+    <h3>Que faire si le budget est insuffisant</h3>
+    <ul class="steps">
+      <li><span class="num">1</span>Calcule le budget réaliste avec la formule ci-dessus et montre le gap</li>
+      <li><span class="num">2</span>Propose deux scénarios : augmenter le budget OU réduire l'objectif de volume</li>
+      <li><span class="num">3</span>Si le client ne peut pas augmenter → lancer uniquement les campagnes les plus efficaces d'abord (Brand + Search intention) et reporter PMax et remarketing au mois 2</li>
+      <li><span class="num">4</span>Documente par écrit que le budget contraint le volume — te protège si les résultats sont en dessous des attentes</li>
+    </ul>
+
+    <div class="note"><span class="ic">💡</span>Règle pratique : un compte a besoin de 30-50 conversions par mois pour que le Smart Bidding fonctionne correctement. Si le budget ne permet pas ce volume → rester en Manuel CPC ou eCPC jusqu'à atteindre ce seuil.</div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       BENCHMARKS SECTORIELS
+  ════════════════════════════════════ -->
+  <section id="benchmarks">
+    <h2><span class="tag">07</span>Benchmarks sectoriels — références terrain</h2>
+
+    <table>
+      <tr><th>Secteur</th><th>CTR Search</th><th>Conv. rate LP</th><th>CPC moyen (CAD)</th><th>CPA / CPL typique</th><th>ROAS cible</th></tr>
+      <tr><td>E-commerce mode / beauté</td><td>3–6%</td><td>2–4%</td><td>0,50–2$</td><td>15–50$</td><td>3–5x</td></tr>
+      <tr><td>E-commerce électronique</td><td>3–5%</td><td>1–3%</td><td>0,80–3$</td><td>20–80$</td><td>5–8x</td></tr>
+      <tr><td>Restaurant / expérience culinaire</td><td>4–8%</td><td>5–10%</td><td>0,80–2,50$</td><td>15–45$</td><td>—</td></tr>
+      <tr><td>Services locaux (plombier, électricien)</td><td>5–10%</td><td>8–15%</td><td>2–8$</td><td>20–70$</td><td>—</td></tr>
+      <tr><td>Clinique / santé / esthétique</td><td>4–7%</td><td>4–8%</td><td>2–6$</td><td>40–120$</td><td>—</td></tr>
+      <tr><td>Immobilier résidentiel</td><td>3–6%</td><td>2–5%</td><td>2–8$</td><td>50–200$</td><td>—</td></tr>
+      <tr><td>SaaS B2B</td><td>2–5%</td><td>1–3%</td><td>5–20$</td><td>80–400$</td><td>—</td></tr>
+      <tr><td>Services professionnels B2B</td><td>2–5%</td><td>2–5%</td><td>3–15$</td><td>60–300$</td><td>—</td></tr>
+      <tr><td>Équipement industriel B2B</td><td>2–4%</td><td>1–3%</td><td>3–12$</td><td>100–400$</td><td>—</td></tr>
+      <tr><td>Formation / éducation en ligne</td><td>3–6%</td><td>3–6%</td><td>1–4$</td><td>25–100$</td><td>3–6x</td></tr>
+    </table>
+
+    <div class="warn"><span class="ic">⚠</span>Ces chiffres sont des points de départ, pas des vérités absolues. Ils varient selon la compétition sur le marché, la qualité de la landing page, la saison, et la maturité du compte. Après 60 jours de données réelles, les chiffres du compte remplacent toujours les benchmarks.</div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       SWEET SPOTS PAR PROFIL
+  ════════════════════════════════════ -->
+  <section id="sweet-spots">
+    <h2><span class="tag">08</span>Sweet spots — règles pratiques par situation</h2>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-label">CPA — sweet spot</div>
+        <ul>
+          <li>Conservateur : <b>20–25%</b> des revenus nets</li>
+          <li>Croissance : <b>35–45%</b> des revenus nets</li>
+          <li>Agressif : <b>50–60%</b> des revenus nets</li>
+          <li>Jamais au-dessus de <b>100%</b> des revenus nets</li>
+          <li>Point de départ sans données : <b>40%</b></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-label">ROAS — sweet spot</div>
+        <ul>
+          <li>Minimum absolu : <b>1 ÷ marge brute</b></li>
+          <li>Cible de départ : <b>minimum × 1,5</b></li>
+          <li>Si historique dispo : partir du <b>ROAS moyen historique</b></li>
+          <li>Ne jamais baisser de plus de <b>15%</b> à la fois</li>
+          <li>Ne jamais monter de plus de <b>15%</b> à la fois</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-label">Smart Bidding — seuils</div>
+        <ul>
+          <li>Moins de 30 conv/mois → <b>Manuel CPC</b></li>
+          <li>30–50 conv/mois → <b>Maximize Conversions</b></li>
+          <li>Plus de 50 conv/mois → <b>tCPA ou tROAS</b></li>
+          <li>Plus de 300 conv/mois → <b>Data-Driven attribution</b></li>
+          <li>Période d'apprentissage : <b>2–4 semaines</b> — ne pas toucher</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-label">Fréquence Display — sweet spot</div>
+        <ul>
+          <li>Notoriété : <b>3–5x / semaine</b></li>
+          <li>Remarketing : <b>5–7x / semaine max</b></li>
+          <li>Au-dessus de 7x → fatigue publicitaire</li>
+          <li>En dessous de 2x → pas de mémorisation</li>
+          <li>Cycle de vente long (B2B) → <b>3–4x / semaine</b> sur 90 jours</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       SI LE CLIENT SAIT RIEN
+  ════════════════════════════════════ -->
+  <section id="sans-donnees">
+    <h2><span class="tag">09</span>Si le client ne sait rien — protocole</h2>
+
+    <ul class="steps">
+      <li><span class="num">1</span><div><b>Tu estimes avec les benchmarks sectoriels.</b> Tu ne bloques pas. Tu prends les chiffres typiques de son industrie (section 07) comme point de départ et tu les utilises comme hypothèses de travail.</div></li>
+      <li><span class="num">2</span><div><b>Tu calcules avec ce qu'il sait.</b> Il sait toujours son prix de vente et approximativement ce que ça lui coûte à livrer. Tu fais le calcul avec lui en direct — pas besoin qu'il connaisse le mot "marge brute".</div></li>
+      <li><span class="num">3</span><div><b>Tu proposes deux scénarios concrets en dollars.</b> "Si on vise un CPA de 30$, voici ce que ça donne. Si on vise 50$, voici autre chose." Il choisit selon ses objectifs — pas selon une formule qu'il ne comprend pas.</div></li>
+      <li><span class="num">4</span><div><b>Tu documentes les hypothèses par email.</b> "Suite à notre rencontre, voici les hypothèses retenues : CPA cible 40$, basé sur une marge estimée de 55% et un taux d'acquisition de 40%. Ces chiffres seront révisés après 60 jours de données réelles." Ça te protège.</div></li>
+      <li><span class="num">5</span><div><b>Tu lances et tu mesures.</b> Après 60 jours de vraies données dans le compte, les chiffres réels remplacent les hypothèses. Tu ajustes la stratégie en conséquence.</div></li>
+    </ul>
+
+    <div class="note"><span class="ic">💡</span>Un junior attend d'avoir tous les chiffres parfaits avant de commencer. Un senior part avec les meilleures hypothèses disponibles, les documente, et les remplace par des données réelles dès qu'elles existent.</div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       STRUCTURES
+  ════════════════════════════════════ -->
+  <section id="structure-ecom">
+    <h2><span class="tag">10</span>Structure e-commerce — ordre de lancement</h2>
+
+    <table>
+      <tr><th>Mois</th><th>Campagne</th><th>Budget %</th><th>Pourquoi en premier</th></tr>
+      <tr><td>Mois 1</td><td>FR Brand Search + EN Brand Search</td><td>10%</td><td>CPL / CPA le plus bas, protège la marque immédiatement</td></tr>
+      <tr><td>Mois 1</td><td>FR Shopping Standard (bestsellers) + EN Shopping</td><td>30%</td><td>Capture la demande existante avec les produits qui font 80% du CA</td></tr>
+      <tr><td>Mois 1</td><td>PMax FR+EN — deux asset groups</td><td>40%</td><td>Prospection large sur tous les inventaires Google</td></tr>
+      <tr><td>Mois 1</td><td>Réserve ajustements</td><td>20%</td><td>Ne jamais lancer à 100% du budget — garder de la marge pour les premières semaines</td></tr>
+      <tr><td>Mois 2</td><td>FR RLSA + EN RLSA</td><td>+10%</td><td>Assez d'audience accumulée pour être efficace après 30 jours</td></tr>
+      <tr><td>Mois 2</td><td>FR Concurrents + EN Concurrents</td><td>+10%</td><td>Données de compte disponibles pour calibrer les enchères</td></tr>
+    </table>
+  </section>
+
+  <section id="structure-cpa">
+    <h2><span class="tag">11</span>Structure CPA / SaaS / Service à prix fixe</h2>
+
+    <table>
+      <tr><th>Campagne</th><th>Budget %</th><th>Stratégie</th><th>Note</th></tr>
+      <tr><td>FR Brand + EN Brand</td><td>10%</td><td>Maximize Conversions</td><td>Toujours actif, jamais coupé même avec budget serré</td></tr>
+      <tr><td>FR Search intention + EN Search intention</td><td>45%</td><td>tCPA</td><td>Groupes distincts par intention (prix, essai, problème)</td></tr>
+      <tr><td>FR RLSA + EN RLSA</td><td>20%</td><td>tCPA -30%</td><td>Visiteurs non-convertis — CPA naturellement plus bas</td></tr>
+      <tr><td>PMax prospection FR+EN</td><td>15%</td><td>tCPA</td><td>Exclure clients actuels via Customer Match</td></tr>
+      <tr><td>FR Concurrents + EN Concurrents</td><td>10%</td><td>tCPA</td><td>Lancer au mois 2 seulement</td></tr>
+    </table>
+  </section>
+
+  <section id="structure-b2b">
+    <h2><span class="tag">12</span>Structure B2B / CPL — cycle long</h2>
+
+    <table>
+      <tr><th>Campagne</th><th>Budget %</th><th>Spécificité B2B</th></tr>
+      <tr><td>FR Brand Search</td><td>5%</td><td>Exact match uniquement, call extension heures de bureau</td></tr>
+      <tr><td>FR Search — Intention soumission / contact</td><td>40%</td><td>Groupes par service, LP dédiée par service avec formulaire visible</td></tr>
+      <tr><td>FR Lead Form Ads mobile</td><td>15%</td><td>1 question filtre obligatoire pour qualifier</td></tr>
+      <tr><td>FR Concurrents</td><td>10%</td><td>Ne jamais nommer le concurrent dans l'annonce</td></tr>
+      <tr><td>Display nurturing — cycle long</td><td>15%</td><td>Fenêtre remarketing 90 jours (pas 30) — le cycle de vente est long</td></tr>
+      <tr><td>PMax prospection</td><td>15%</td><td>Signal audience : décideurs B2B, titres de poste si possible via Microsoft Ads</td></tr>
+    </table>
+
+    <div class="note"><span class="ic">💡</span>En B2B : ajustements horaires obligatoires. +20% lundi–vendredi 8h–18h. -40% le weekend. Les décisions B2B ne se prennent pas le dimanche.</div>
+  </section>
+
+  <section id="structure-notoriete">
+    <h2><span class="tag">13</span>Structure notoriété — CPM / Brand Awareness</h2>
+
+    <table>
+      <tr><th>Campagne</th><th>Budget %</th><th>Détail</th></tr>
+      <tr><td>YouTube Video Reach FR+EN</td><td>40%</td><td>Non-skippable 15s + Bumper 6s en séquence. Fréquence cible : 3–5x/semaine</td></tr>
+      <tr><td>Display Reach FR+EN</td><td>30%</td><td>Audiences affinitaires + Custom affinity. Fréquence max : 7x/semaine</td></tr>
+      <tr><td>Demand Gen FR+EN</td><td>20%</td><td>Gmail + YouTube feed + Discover. Formats natifs</td></tr>
+      <tr><td>FR Brand Search + EN Brand Search</td><td>10%</td><td>Toujours actif en parallèle — la notoriété génère des recherches directes à capter</td></tr>
+    </table>
+
+    <div class="warn"><span class="ic">⚠</span>Sans campagne Brand Search active en parallèle, les recherches directes générées par la campagne notoriété vont aux concurrents. C'est le piège le plus fréquent en campagne de notoriété.</div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       BILINGUE
+  ════════════════════════════════════ -->
+  <section id="bilingue">
+    <h2><span class="tag">14</span>Logique bilingue FR/EN — quand séparer</h2>
+
+    <table>
+      <tr><th>Type de campagne</th><th>Séparer FR/EN ?</th><th>Pourquoi</th></tr>
+      <tr><td>Search (Brand, intention, concurrents)</td><td>Oui — toujours</td><td>Les mots-clés sont différents, le QS est différent, la LP doit être dans la langue de la recherche</td></tr>
+      <tr><td>RLSA (remarketing Search)</td><td>Oui</td><td>Le message de relance doit être dans la langue de la visite initiale</td></tr>
+      <tr><td>Performance Max</td><td>Non — une campagne, deux asset groups</td><td>Google gère la langue automatiquement selon le navigateur de l'utilisateur</td></tr>
+      <tr><td>Display / YouTube / Demand Gen</td><td>Non — groupes distincts dans la même campagne</td><td>La même campagne peut servir différents assets selon la langue détectée</td></tr>
+    </table>
+
+    <h3>Quand ne PAS séparer FR/EN</h3>
+    <ul class="qlist">
+      <li>Budget total insuffisant pour alimenter deux campagnes Search correctement (moins de 1 500$/mois)</li>
+      <li>Le marché anglophone représente moins de 15% du total et le budget est contraint</li>
+      <li>Nouveau compte sans historique — commencer avec FR uniquement, ajouter EN au mois 2</li>
+    </ul>
+  </section>
+
+  <!-- ════════════════════════════════════
+       REMARKETING
+  ════════════════════════════════════ -->
+  <section id="remarketing">
+    <h2><span class="tag">15</span>Remarketing — logique par type de client</h2>
+
+    <table>
+      <tr><th>Type de client</th><th>Fenêtre</th><th>Message</th><th>Bid adjustment</th></tr>
+      <tr><td>E-commerce (panier abandonné)</td><td>7–30 jours</td><td>Urgence, livraison gratuite, "votre panier vous attend"</td><td>+40–50%</td></tr>
+      <tr><td>Service B2C (cours, clinique)</td><td>30 jours</td><td>Preuve sociale, témoignage, offre spéciale</td><td>+25–35%</td></tr>
+      <tr><td>B2B cycle court (SaaS PME)</td><td>30–60 jours</td><td>Essai gratuit, démo, étude de cas</td><td>+30%</td></tr>
+      <tr><td>B2B cycle long (équipement, immobilier)</td><td>90–180 jours</td><td>Nurturing progressif : contenu → témoignage → CTA direct</td><td>+20%</td></tr>
+      <tr><td>Notoriété (retargeting doux)</td><td>60 jours</td><td>Rappel de marque, pas de CTA agressif</td><td>Fréquence max 5x/sem</td></tr>
+    </table>
+
+    <h3>Audiences à exclure systématiquement du remarketing</h3>
+    <ul class="qlist">
+      <li>Clients ayant converti dans les 30 derniers jours — inutile de payer pour reconvertir immédiatement</li>
+      <li>Visiteurs ayant passé moins de 10 secondes sur le site — pas de signal d'intérêt réel</li>
+      <li>Employés de l'entreprise (si Customer Match disponible)</li>
+      <li>Concurrents identifiés (si Customer Match disponible)</li>
+    </ul>
+  </section>
+
+  <!-- ════════════════════════════════════
+       POST-MORTEM
+  ════════════════════════════════════ -->
+  <section id="postmortem">
+    <h2><span class="tag">16</span>Post-mortem — quand une campagne sous-performe</h2>
+
+    <ul class="steps">
+      <li><span class="num">1</span><div><b>Vérifie le tracking d'abord.</b> Un bris de tag peut simuler une baisse de performance sans qu'il y en ait vraiment une. GA4 DebugView + Tag Assistant avant tout autre diagnostic.</div></li>
+      <li><span class="num">2</span><div><b>Distingue interne vs externe.</b> Interne = changement récent dans le compte (enchères, annonces, structure, budget). Externe = concurrence accrue (Auction Insights), saisonnalité, changement de prix client.</div></li>
+      <li><span class="num">3</span><div><b>Isole par campagne.</b> Identifie quelle campagne spécifique tire les métriques vers le bas. Ne jamais diagnostiquer au niveau du compte entier.</div></li>
+      <li><span class="num">4</span><div><b>Vérifie les Search Terms.</b> Est-ce que la qualité du trafic a changé ? Des requêtes non pertinentes ont-elles commencé à déclencher les annonces ?</div></li>
+      <li><span class="num">5</span><div><b>Vérifie la landing page.</b> Taux de rebond, vitesse de chargement, formulaire fonctionnel ? Une LP cassée cause autant de dégâts qu'une campagne mal configurée.</div></li>
+      <li><span class="num">6</span><div><b>Formule une hypothèse avec les données.</b> Présente au client une cause probable avec les données qui la supportent — pas une intuition. Ne touche à rien avant d'avoir cette hypothèse.</div></li>
+      <li><span class="num">7</span><div><b>Un changement à la fois.</b> Si tu changes trois choses en même temps et que ça s'améliore — tu ne sais pas ce qui a fonctionné. Un changement, attends 2 semaines, mesure.</div></li>
+    </ul>
+  </section>
+
+  <!-- ════════════════════════════════════
+       CHECKLIST AUDIT
+  ════════════════════════════════════ -->
+  <section id="checklist-audit">
+    <h2><span class="tag">17</span>Checklist audit — nouveau compte repris</h2>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-label">Tracking et conversions</div>
+        <ul>
+          <li>Tag Google Ads présent sur toutes les pages ?</li>
+          <li>Conversions principales correctement définies ?</li>
+          <li>Valeur de conversion configurée (si e-commerce) ?</li>
+          <li>Conversions en double comptabilisées ?</li>
+          <li>Trafic interne exclu ?</li>
+          <li>Consent Mode configuré ?</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-label">Structure et paramètres</div>
+        <ul>
+          <li>Réseau Display désactivé dans les campagnes Search ?</li>
+          <li>Rotations d'annonces optimisées ?</li>
+          <li>Extensions activées et à jour ?</li>
+          <li>Listes de négatifs partagées présentes ?</li>
+          <li>Audiences en observation sur toutes les campagnes ?</li>
+          <li>Budget quotidien vs mensuel cohérent ?</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-label">Qualité des annonces</div>
+        <ul>
+          <li>Minimum 3 RSA par groupe d'annonces ?</li>
+          <li>Niveau d'optimisation des RSA "Bon" ou "Excellent" ?</li>
+          <li>Quality Score moyen du compte > 6 ?</li>
+          <li>Mots-clés avec QS < 4 identifiés et en traitement ?</li>
+          <li>Titres incluent les mots-clés principaux ?</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-label">Performance et enchères</div>
+        <ul>
+          <li>Stratégie d'enchère adaptée au volume de conversions ?</li>
+          <li>IS perdue (budget) < 20% ?</li>
+          <li>IS perdue (rang) < 30% ?</li>
+          <li>Search Terms rapport analysé récemment ?</li>
+          <li>Rapport de placements Display audité ?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       SMART BIDDING RÈGLES
+  ════════════════════════════════════ -->
+  <section id="smart-bidding">
+    <h2><span class="tag">18</span>Smart Bidding — règles à ne jamais briser</h2>
+
+    <table>
+      <tr><th>Règle</th><th>Pourquoi</th></tr>
+      <tr><td>Ne jamais modifier la cible de plus de 15% à la fois</td><td>Un changement plus grand relance la période d'apprentissage de 2 semaines complètes</td></tr>
+      <tr><td>Ne jamais juger pendant la période d'apprentissage (2–4 semaines)</td><td>Les performances sont naturellement instables pendant que l'algo calibre — c'est normal</td></tr>
+      <tr><td>Ne jamais mélanger macro et micro-conversions dans la conversion principale</td><td>L'algo optimise vers le signal le plus facile — pas le plus rentable</td></tr>
+      <tr><td>Ne pas passer à tCPA/tROAS sous 30 conversions/mois</td><td>Volume insuffisant — l'algo part en exploration permanente et est instable</td></tr>
+      <tr><td>Ne jamais modifier la structure ET la cible en même temps</td><td>Impossible de savoir ce qui a causé le changement de performance</td></tr>
+      <tr><td>Toujours partir d'une cible proche du CPA/ROAS actuel historique</td><td>Une cible trop ambitieuse dès le départ coupe la diffusion — Google ne trouve pas de conversions</td></tr>
+      <tr><td>Documenter chaque changement de cible avec la date et la raison</td><td>Indispensable pour diagnostiquer les variations de performance 3 semaines plus tard</td></tr>
+    </table>
+  </section>
+
+</main>
+
+<a href="#" class="top-btn">↑</a>
+
+<script>
+  const links = document.querySelectorAll('aside a');
+  const sections = document.querySelectorAll('section');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (s.getBoundingClientRect().top <= 80) current = s.id; });
+    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+  });
+</script>
+</body>
+</html>
